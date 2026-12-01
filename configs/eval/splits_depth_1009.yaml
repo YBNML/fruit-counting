@@ -1,0 +1,8 @@
+# Seed splits of the depth evaluation for the second held-out set: the depth splits with the held-out seeds 1009 to
+# 1011 under test (the judged seeds 1006 to 1008 are closed for good and are not listed).
+dev: [5]
+val: [200, 201]
+test: [1009, 1010, 1011]
+exp: [300]
+train: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109,
+        110, 111, 112, 113, 114, 115, 116, 117, 118, 119]
