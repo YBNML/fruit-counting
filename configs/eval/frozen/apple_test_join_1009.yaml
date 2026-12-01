@@ -15,6 +15,10 @@ detector:
   positives: count1
   cache: runs/detect/88e8c93628216703
   noise: null
+  digests:                 # one pinned detection cache digest per bundle
+    apple_s1009_9bc94586: "2e042f52725ae9ec0f45991e4043e6db91ce1529d7651ff67067f23e1248aed7"
+    apple_s1010_28580da6: "6410aea360dbe8e2c8fa63f75ea4dd732071b5c32c761fb860f455fe6beecb1f"
+    apple_s1011_5e42f6d9: "8b9441d99e2844680dbac7b982a665b10e1790110c65884fa6291774ca4dff50"
 lift: {depth: box_far, box_frac: 0.5, center_offset_m: {fruit: 0.02, bag: 0.03}}
 noise: {pose_trans_sigma_m: 0, pose_rot_sigma_deg: 0, pass_bias_m: 0, depth_rel_sigma: 0, depth_dropout: 0, seeds: [0, 1, 2]}
 tracker: {predict: pose, gate_px_frac: 0.5, gate_m: 0.05, max_gap: null, repair_m: 0.08, min_obs: 1, score_hi: 0.6, score_lo: 0.2, min_obs_cached: 4, depth_gate: soft}
@@ -25,11 +29,23 @@ pose:
   caches:                   # configs/pose/frozen/apple_vo.yaml and apple_vo_dd.yaml; one pinned pose cache digest per bundle
     vo:
       dir: runs/pose/b16b37e34b609dd2
+      digests:
+        apple_s1009_9bc94586: "80a282b66d9ee9ec1cc2d696cd30cebdb1eae9ece0a5ec3fd8d8ee0d83b15b9e"
+        apple_s1010_28580da6: "402e53c22cdddc8b9fcd7295afab68019e1bdc324df0532b9956d98126ee5eea"
+        apple_s1011_5e42f6d9: "3f55314f0ed679e70b0322ebf19752b8eeb29b74b43c3e48ad60f7028fb06f2b"
     vo_dd:
       dir: runs/pose/52ad7d4423dea8fb
+      digests:
+        apple_s1009_9bc94586: "745465e5b885aa9c6fa4ee277f1dc8d3d004e4bfd4b1efc7a548b019808f0776"
+        apple_s1010_28580da6: "71006144936784c40c7cdffbfb6ef5ee1a13f491d6a8f46bef9e89b92673681b"
+        apple_s1011_5e42f6d9: "4f0cb3d2fa45e20159f27dd367c74b860f11ccfa2906b04f1824822f6126f682"
   imu_files:                # configs/pose/frozen/imu_ext.yaml, the judged IMU profile only; one pinned IMU file digest per bundle
     imu_ext:
       dir: runs/imu/682fc7ac53717171
+      digests:
+        apple_s1009_9bc94586: "75b121ddef44dd069fc880093671853046410e8378bf3ec528ab0d37667acd9a"
+        apple_s1010_28580da6: "c4ecf210e1410021a1c5102c175d28d576ae4cfd9b498a6cd5a15768f0d1f16c"
+        apple_s1011_5e42f6d9: "fe6f96cbabfe6539e483c7e01f071fab9b658366e6e3061e426bde3eec920bfb"
 align: {mode: none, segment_m: 3.0, pair_radius_m: 0.5, roll_pitch_sigma_deg: 1.0, min_pairs: 20, oracle_sigma_m: 0.02}   # knobs chosen on val
 seed: 0
 stop_after: y6

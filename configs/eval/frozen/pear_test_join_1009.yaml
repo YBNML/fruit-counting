@@ -15,6 +15,10 @@ detector:
   positives: count1
   cache: runs/detect/88e8c93628216703
   noise: null
+  digests:                 # one pinned detection cache digest per bundle
+    pear_s1009_bdf95402: "b9dc6175fdc4c3e40a2c8804d18b0ab29a583d5ed9e74bd0b16cedf115bc4648"
+    pear_s1010_237c9963: "376d7603b7b6980808e37e2989fcc46bd16892f83e617fb283dc994d308f3cbc"
+    pear_s1011_1747afa2: "9c4241610904833836434981118937aeeebc870644f310540115b6fc23a7a165"
 lift: {depth: box_far, box_frac: 0.5, center_offset_m: {bag: 0.04}}
 noise: {pose_trans_sigma_m: 0, pose_rot_sigma_deg: 0, pass_bias_m: 0, depth_rel_sigma: 0, depth_dropout: 0, seeds: [0, 1, 2]}
 tracker: {predict: pose, gate_px_frac: 0.5, gate_m: 0.10, max_gap: null, repair_m: 0.18, min_obs: 1, score_hi: 0.9, score_lo: 0.1, min_obs_cached: 3, depth_gate: soft}
@@ -25,11 +29,23 @@ pose:
   caches:                   # configs/pose/frozen/pear_vo.yaml and pear_vo_dd.yaml; one pinned pose cache digest per bundle
     vo:
       dir: runs/pose/a45a4d9dca516ca8
+      digests:
+        pear_s1009_bdf95402: "87dc05d5a0c30a5f692a425dbeda51b172d8a3a3ac1e529f19c618e4bf657d18"
+        pear_s1010_237c9963: "cf2752925e6d4180e2046697ed83779439e7726b878f8aeb6fdd9e5fe7cef54f"
+        pear_s1011_1747afa2: "10dda93e86f1d0e4a3ff182b3c687d67420a85158f1c4abe6a84be12493b118f"
     vo_dd:
       dir: runs/pose/510f2d4b21947576
+      digests:
+        pear_s1009_bdf95402: "a19ae7b6f7a385b34ff43c634d12aa4300c55d5f4d58742cd024a5c359f7ee4a"
+        pear_s1010_237c9963: "42862394d032b830ad5de8508c77a6e51cae1ba89fffd3cd3e16295384eac28e"
+        pear_s1011_1747afa2: "3d67fa22017f9742c226029d6a1cf457fbd17bef250e7ca35065e1784945698c"
   imu_files:                # configs/pose/frozen/imu_ext.yaml, the judged IMU profile only; one pinned IMU file digest per bundle
     imu_ext:
       dir: runs/imu/682fc7ac53717171
+      digests:
+        pear_s1009_bdf95402: "140f5964d8ae41db83f6daa234d831f90a337a04b9e9f35177965a9fcf14ec5e"
+        pear_s1010_237c9963: "de33c02b05e92bb1a0222697131e35b1a644245f6426b5ac6815093edc847cfd"
+        pear_s1011_1747afa2: "86846641efb760aca74d250bbf5a4ee6605ef581c146003d39148b7484f7cfcc"
 align: {mode: none, segment_m: 6.0, pair_radius_m: 0.5, min_pairs: 20, oracle_sigma_m: 0.02}   # knobs chosen on val; roll_pitch_sigma_deg unset: its start value
 seed: 0
 stop_after: y6
